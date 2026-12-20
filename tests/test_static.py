@@ -9,7 +9,7 @@ CSS = "bellbird/backgrounds.css"
 
 
 def test_the_app_ships_its_stylesheet_and_both_images():
-    for path in (CSS, "bellbird/img/bg-light.webp", "bellbird/img/bg-dark.webp"):
+    for path in (CSS, "bellbird/img/croissant-crumb.webp", "bellbird/img/chocolate.webp"):
         assert finders.find(path), path
 
 
@@ -26,5 +26,12 @@ def test_manifest_storage_rewrites_the_image_urls(tmp_path):
     with override_settings(STATIC_ROOT=tmp_path, STORAGES=storages):
         call_command("collectstatic", interactive=False, verbosity=0)
     built = next(tmp_path.glob("bellbird/backgrounds.*.css")).read_text()
-    assert re.search(r'url\("img/bg-light\.[0-9a-f]{12}\.webp"\)', built)
-    assert re.search(r'url\("img/bg-dark\.[0-9a-f]{12}\.webp"\)', built)
+    assert re.search(r'url\("img/croissant-crumb\.[0-9a-f]{12}\.webp"\)', built)
+    assert re.search(r'url\("img/chocolate\.[0-9a-f]{12}\.webp"\)', built)
+
+
+def test_a_page_is_plain_until_it_names_a_texture():
+    css = Path(finders.find(CSS)).read_text()
+    rules = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    for selector in re.findall(r"([^{}]+)\{[^{}]*background-image:[^{}]*url", rules):
+        assert "data-texture" in selector, selector.strip()

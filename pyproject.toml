@@ -1,7 +1,7 @@
 [project]
 name = "django-bellbird-theme"
-version = "0.1.0"
-description = "Shared look for Bellbird's Django apps: textured page backgrounds for Pico, as static files."
+version = "0.2.0"
+description = "Shared look for Bellbird's Django apps: textured themes for Pico, as static files."
 readme = "README.md"
 requires-python = ">=3.12"
 classifiers = [

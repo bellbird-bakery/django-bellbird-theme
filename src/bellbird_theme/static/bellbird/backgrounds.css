@@ -1,20 +1,22 @@
-/* Textured page backgrounds for Bellbird's Pico apps (django-bellbird-theme).
+/* Textured themes for Bellbird's Pico apps (django-bellbird-theme).
  *
- * Two photos from the Bellbird Bakery Design System's textures, resized to
- * WebP: croissant crumb in light, butter churned in dark. Each sits under a
- * veil of Pico's own background colour, so text outside the cards stays
- * readable and cards, nav and inputs keep their solid fill. An app can set
+ * A page is plain until the app sets <html data-texture="...">, usually from
+ * a theme menu. Each texture is an image from the Bellbird Bakery Design
+ * System, resized to WebP, under a veil of Pico's own background colour, so
+ * text outside the cards stays readable and cards, nav and inputs keep
+ * their solid fill:
+ *
+ *   croissant  croissant crumb, meant for light (pair with data-theme="light")
+ *   chocolate  marbled chocolate paint, meant for dark (pair with data-theme="dark")
+ *
+ * An element with class "bellbird-swatch" and data-texture-swatch="<name>"
+ * shows the texture as a small round sample, for menu buttons.
+ *
+ * Load it after Pico: {% static 'bellbird/backgrounds.css' %}. An app can set
  * --bg-veil after this file to change the strength.
- *
- * Theme switching follows Pico: <html data-theme> wins, and with none the
- * system setting decides. --pico-background-color already resolves per
- * theme on :root, so only the image needs a per-theme rule.
- *
- * Load it after Pico: {% static 'bellbird/backgrounds.css' %}.
  */
-:root {
+:root[data-texture] {
   --bg-veil: 80%;
-  --bg-image: url("img/bg-light.webp");
   background-image:
     linear-gradient(color-mix(in srgb, var(--pico-background-color) var(--bg-veil), transparent) 0 0),
     var(--bg-image);
@@ -23,19 +25,29 @@
   background-attachment: fixed;
 }
 
-[data-theme="dark"] {
-  --bg-image: url("img/bg-dark.webp");
+:root[data-texture="croissant"],
+[data-texture-swatch="croissant"] {
+  --bg-image: url("img/croissant-crumb.webp");
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    --bg-image: url("img/bg-dark.webp");
-  }
+:root[data-texture="chocolate"],
+[data-texture-swatch="chocolate"] {
+  --bg-image: url("img/chocolate.webp");
+}
+
+.bellbird-swatch {
+  display: block;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--bg-image) center / cover;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 35%, transparent);
 }
 
 /* Printed pages stay plain. */
 @media print {
-  :root {
+  :root[data-texture] {
     background-image: none;
   }
 }

@@ -6,12 +6,18 @@ backgrounds for Pico.
 
 ## What it ships
 
-- `bellbird/backgrounds.css` puts a texture behind every page, under an 80%
-  veil of Pico's background colour. It follows `<html data-theme>` and falls
-  back to the system setting. Printed pages are plain.
-- `bellbird/img/bg-light.webp` is croissant crumb, and
-  `bellbird/img/bg-dark.webp` is butter churned. Both come from the Bellbird
-  Bakery Design System's textures, resized to 1920px WebP.
+`bellbird/backgrounds.css` adds textured themes. A page stays plain until the
+app sets `<html data-texture>`:
+
+| `data-texture` | Texture | Pair with |
+| --- | --- | --- |
+| `croissant` | croissant crumb (`img/croissant-crumb.webp`) | `data-theme="light"` |
+| `chocolate` | marbled chocolate paint (`img/chocolate.webp`) | `data-theme="dark"` |
+
+Each texture sits under an 80% veil of Pico's background colour. Printed
+pages are plain. `<span class="bellbird-swatch" data-texture-swatch="chocolate">`
+draws a small round sample of a texture, for a theme menu. The images come
+from the Bellbird Bakery Design System's textures, resized to 1920px WebP.
 
 ## Using it
 
@@ -22,7 +28,7 @@ Install the wheel from a release, as the apps do with `django-pocketid`:
 dependencies = ["django-bellbird-theme"]
 
 [tool.uv.sources]
-django-bellbird-theme = { url = "https://github.com/bellbird-bakery/django-bellbird-theme/releases/download/v0.1.0/django_bellbird_theme-0.1.0-py3-none-any.whl" }
+django-bellbird-theme = { url = "https://github.com/bellbird-bakery/django-bellbird-theme/releases/download/v0.2.0/django_bellbird_theme-0.2.0-py3-none-any.whl" }
 ```
 
 Then add the app and load the stylesheet after Pico:
@@ -36,8 +42,9 @@ INSTALLED_APPS = [..., "bellbird_theme"]
 <link rel="stylesheet" href="{% static 'bellbird/backgrounds.css' %}">
 ```
 
-Leave it off pages that should stay plain, such as public forms or documents
-meant for printing. To change the strength in one app, set `--bg-veil` on
+Then set `data-texture` (and the matching `data-theme`) from the app's
+theme menu. HR Guru's `static/theme.js` keeps the choice in `localStorage`.
+Leave the stylesheet off pages that should never be textured. To change the strength in one app, set `--bg-veil` on
 `:root` in a stylesheet loaded after this one.
 
 ## What may go in this repo
