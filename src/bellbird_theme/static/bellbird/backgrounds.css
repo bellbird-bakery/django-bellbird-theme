@@ -1,0 +1,41 @@
+/* Textured page backgrounds for Bellbird's Pico apps (django-bellbird-theme).
+ *
+ * Two photos from the Bellbird Bakery Design System's textures, resized to
+ * WebP: croissant crumb in light, butter churned in dark. Each sits under a
+ * veil of Pico's own background colour, so text outside the cards stays
+ * readable and cards, nav and inputs keep their solid fill. An app can set
+ * --bg-veil after this file to change the strength.
+ *
+ * Theme switching follows Pico: <html data-theme> wins, and with none the
+ * system setting decides. --pico-background-color already resolves per
+ * theme on :root, so only the image needs a per-theme rule.
+ *
+ * Load it after Pico: {% static 'bellbird/backgrounds.css' %}.
+ */
+:root {
+  --bg-veil: 80%;
+  --bg-image: url("img/bg-light.webp");
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--pico-background-color) var(--bg-veil), transparent) 0 0),
+    var(--bg-image);
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+[data-theme="dark"] {
+  --bg-image: url("img/bg-dark.webp");
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg-image: url("img/bg-dark.webp");
+  }
+}
+
+/* Printed pages stay plain. */
+@media print {
+  :root {
+    background-image: none;
+  }
+}

@@ -1,0 +1,40 @@
+[project]
+name = "django-bellbird-theme"
+version = "0.1.0"
+description = "Shared look for Bellbird's Django apps: textured page backgrounds for Pico, as static files."
+readme = "README.md"
+requires-python = ">=3.12"
+classifiers = [
+    "Framework :: Django",
+    "Private :: Do Not Upload",
+]
+dependencies = ["Django>=5.2"]
+
+[project.urls]
+Source = "https://github.com/bellbird-bakery/django-bellbird-theme"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/bellbird_theme"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-django>=4.9",
+    "ruff>=0.8",
+]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "tests.settings"
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "DJ"]
