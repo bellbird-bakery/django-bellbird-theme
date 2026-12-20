@@ -15,20 +15,15 @@ backgrounds for Pico.
 
 ## Using it
 
-The repo is private, so installing it needs GitHub access. Install it from a
-tag:
+Install the wheel from a release, as the apps do with `django-pocketid`:
 
 ```toml
 # pyproject.toml
 dependencies = ["django-bellbird-theme"]
 
 [tool.uv.sources]
-django-bellbird-theme = { git = "https://github.com/bellbird-bakery/django-bellbird-theme", tag = "v0.1.0" }
+django-bellbird-theme = { url = "https://github.com/bellbird-bakery/django-bellbird-theme/releases/download/v0.1.0/django_bellbird_theme-0.1.0-py3-none-any.whl" }
 ```
-
-Locally, `gh auth setup-git` gives git (and so uv) your GitHub login. A
-Docker build or CI needs a token with read access to this repo, passed as a
-build secret, never baked into an image layer.
 
 Then add the app and load the stylesheet after Pico:
 
@@ -44,6 +39,22 @@ INSTALLED_APPS = [..., "bellbird_theme"]
 Leave it off pages that should stay plain, such as public forms or documents
 meant for printing. To change the strength in one app, set `--bg-veil` on
 `:root` in a stylesheet loaded after this one.
+
+## What may go in this repo
+
+This repo is public. Only put things here that are already public:
+
+- Stylesheets and front-end assets for the apps' look.
+- Brand images resized for the web, of a kind the bakery already shows publicly.
+
+Never put these here:
+
+- Anything about staff, customers, pay or suppliers.
+- Hostnames, internal addresses, credentials or tokens.
+- App code or business rules.
+- Original or full-resolution design-system files.
+
+If in doubt, leave it in the app.
 
 ## Releasing
 
